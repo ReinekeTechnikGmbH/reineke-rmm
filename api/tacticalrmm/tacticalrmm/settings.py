@@ -141,6 +141,13 @@ if not DOCKER_BUILD:
     ALLOWED_HOSTS = []
     CORS_ORIGIN_WHITELIST = []
 
+# Reineke RMM: the web frontend sends credentialed (withCredentials) requests,
+# so the API must return Access-Control-Allow-Credentials. Upstream provided this
+# via the EE-only ee/sso/sso_settings.py, which we removed — restore the standard
+# django-cors-headers / session settings here so login works.
+CORS_ALLOW_CREDENTIALS = True
+SESSION_COOKIE_SECURE = True
+
 with suppress(ImportError):
     from .local_settings import *  # noqa
 
